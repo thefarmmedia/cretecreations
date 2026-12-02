@@ -1,6 +1,107 @@
 (function(){
   'use strict';
 
+  // January 1 at midnight in Joplin, Missouri (Central Standard Time).
+  var offerEnds = Date.parse('2027-01-01T00:00:00-06:00');
+  var topbar = document.querySelector('.topbar');
+  if(!topbar || Date.now() >= offerEnds) return;
+
+  var styles = document.createElement('style');
+  styles.textContent = `
+    .flake-promo {
+      display: flex;
+      align-items: center;
+      background: #c41e1e;
+      color: #fff;
+      font: 600 1rem/1.35 var(--fb, sans-serif);
+    }
+    .flake-promo__viewport {
+      flex: 1;
+      min-width: 0;
+      overflow: hidden;
+      container-type: inline-size;
+    }
+    .flake-promo__track {
+      display: flex;
+      width: max-content;
+      animation: flake-promo-scroll 18s linear infinite;
+    }
+    .flake-promo__message {
+      flex: none;
+      min-width: 100cqw;
+      padding: .55rem 1.5rem;
+      text-align: center;
+      white-space: nowrap;
+    }
+    .flake-promo__toggle {
+      flex: none;
+      align-self: stretch;
+      min-width: 4.5rem;
+      min-height: 44px;
+      border: 0;
+      border-left: 1px solid rgba(255,255,255,.45);
+      background: transparent;
+      color: inherit;
+      font: inherit;
+      font-size: .875rem;
+      cursor: pointer;
+    }
+    .flake-promo__toggle:focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: -4px;
+    }
+    @keyframes flake-promo-scroll {
+      to { transform: translateX(-50%); }
+    }
+    .flake-promo.is-paused .flake-promo__track {
+      display: block;
+      width: auto;
+      animation: none;
+    }
+    .flake-promo.is-paused .flake-promo__message { white-space: normal; }
+    .flake-promo.is-paused [aria-hidden="true"] { display: none; }
+    @media (prefers-reduced-motion: reduce) {
+      .flake-promo .flake-promo__track {
+        display: block;
+        width: auto;
+        animation: none;
+      }
+      .flake-promo .flake-promo__message { white-space: normal; }
+      .flake-promo [aria-hidden="true"], .flake-promo__toggle { display: none; }
+    }
+  `;
+
+  var banner = document.createElement('aside');
+  banner.className = 'flake-promo';
+  banner.setAttribute('aria-label', 'Flake floor installation offer');
+  banner.innerHTML = `
+    <div class="flake-promo__viewport">
+      <div class="flake-promo__track">
+        <p class="flake-promo__message"></p>
+        <p class="flake-promo__message" aria-hidden="true"></p>
+      </div>
+    </div>
+    <button class="flake-promo__toggle" type="button" aria-label="Pause scrolling offer">Pause</button>
+  `;
+  var message = 'Save 10% on all flake floor installations booked by December 31, 2026.';
+  banner.querySelectorAll('.flake-promo__message').forEach(function(item){
+    item.textContent = message;
+  });
+
+  var toggle = banner.querySelector('.flake-promo__toggle');
+  toggle.addEventListener('click', function(){
+    var paused = banner.classList.toggle('is-paused');
+    toggle.textContent = paused ? 'Resume' : 'Pause';
+    toggle.setAttribute('aria-label', paused ? 'Resume scrolling offer' : 'Pause scrolling offer');
+  });
+
+  document.head.append(styles);
+  topbar.before(banner);
+})();
+
+(function(){
+  'use strict';
+
   /* ── Respect prefers-reduced-motion ─────────────────────────────────── */
   if(window.matchMedia('(prefers-reduced-motion:reduce)').matches) return;
 
