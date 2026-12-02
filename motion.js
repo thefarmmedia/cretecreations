@@ -11,7 +11,8 @@
     .flake-promo {
       display: flex;
       align-items: center;
-      background: #c41e1e;
+      background: #000;
+      border-bottom: 1px solid #333;
       color: #fff;
       font: 600 1rem/1.35 var(--fb, sans-serif);
     }
@@ -33,6 +34,11 @@
       text-align: center;
       white-space: nowrap;
     }
+    .flake-promo__phone {
+      white-space: nowrap;
+      text-decoration: underline;
+      text-underline-offset: .15em;
+    }
     .flake-promo__toggle {
       flex: none;
       align-self: stretch;
@@ -53,13 +59,16 @@
     @keyframes flake-promo-scroll {
       to { transform: translateX(-50%); }
     }
-    .flake-promo.is-paused .flake-promo__track {
+    .flake-promo.is-paused .flake-promo__track,
+    .flake-promo:has(.flake-promo__phone:focus-visible) .flake-promo__track {
       display: block;
       width: auto;
       animation: none;
     }
-    .flake-promo.is-paused .flake-promo__message { white-space: normal; }
-    .flake-promo.is-paused [aria-hidden="true"] { display: none; }
+    .flake-promo.is-paused .flake-promo__message,
+    .flake-promo:has(.flake-promo__phone:focus-visible) .flake-promo__message { white-space: normal; }
+    .flake-promo.is-paused .flake-promo__message[aria-hidden="true"],
+    .flake-promo:has(.flake-promo__phone:focus-visible) .flake-promo__message[aria-hidden="true"] { display: none; }
     @media (prefers-reduced-motion: reduce) {
       .flake-promo .flake-promo__track {
         display: block;
@@ -67,7 +76,7 @@
         animation: none;
       }
       .flake-promo .flake-promo__message { white-space: normal; }
-      .flake-promo [aria-hidden="true"], .flake-promo__toggle { display: none; }
+      .flake-promo__message[aria-hidden="true"], .flake-promo__toggle { display: none; }
     }
   `;
 
@@ -83,10 +92,13 @@
     </div>
     <button class="flake-promo__toggle" type="button" aria-label="Pause scrolling offer">Pause</button>
   `;
-  var message = 'Save 10% on all flake floor installations booked by December 31, 2026.';
-  banner.querySelectorAll('.flake-promo__message').forEach(function(item){
-    item.textContent = message;
-  });
+  var message = `
+    <span aria-hidden="true">🎄</span> Save 10% on all flake floor installations booked by December 31, 2026.
+    To receive the discount, you must call <a class="flake-promo__phone" href="tel:+14174837082">(417) 483-7082</a>. <span aria-hidden="true">❄️</span>
+  `;
+  var messages = banner.querySelectorAll('.flake-promo__message');
+  messages.forEach(function(item){ item.innerHTML = message; });
+  messages[1].querySelector('.flake-promo__phone').tabIndex = -1;
 
   var toggle = banner.querySelector('.flake-promo__toggle');
   toggle.addEventListener('click', function(){
