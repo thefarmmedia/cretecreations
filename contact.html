@@ -505,7 +505,11 @@ function toggleMenu(){
       <div class="feat"><span>📧</span><div><strong>Email</strong><em><a href="mailto:artvette68@yahoo.com">artvette68@yahoo.com</a> — responds within one business day.</em></div></div>
       <div class="feat"><span>✅</span><div><strong>Written Quote</strong><em>Every project receives a detailed written quote — system, prep scope, timeline, and fixed price. No surprises.</em></div></div>
     </div>
-    <form id="quoteForm" onsubmit="handleForm(event)" style="background:var(--charcoal);border:1px solid var(--rim);border-top:3px solid var(--red);padding:32px">
+    <form name="contact-quote" method="POST" action="/" data-netlify="true" netlify-honeypot="website" id="quoteForm" onsubmit="handleForm(event)" style="background:var(--charcoal);border:1px solid var(--rim);border-top:3px solid var(--red);padding:32px">
+          <input type="hidden" name="form-name" value="contact-quote">
+          <input type="hidden" name="source" value="Crete Creations Contact Form">
+          <input type="hidden" name="company" value="Crete Creations LLC">
+          <input type="hidden" name="name" value="">
       <!-- honeypot: bots fill this, humans never see it -->
       <div style="position:absolute;left:-9999px;top:-9999px;opacity:0;pointer-events:none" aria-hidden="true">
         <input id="hp_website" name="website" type="text" tabindex="-1" autocomplete="off" />
@@ -562,24 +566,22 @@ async function handleForm(e) {
     status.textContent = 'Please wait a moment, then submit your request again.';
     return;
   }
-  var firstName = document.getElementById('firstName').value.trim();
-  var lastName = document.getElementById('lastName').value.trim();
-  var fd = new FormData();
-  fd.append('first_name', firstName);
-  fd.append('last_name', lastName);
-  fd.append('name', (firstName + ' ' + lastName).trim());
-  fd.append('phone', document.getElementById('phone').value.trim().replace(/[^\d+]/g, ''));
-  fd.append('email', document.getElementById('email').value.trim());
-  fd.append('service', document.getElementById('service').value);
-  fd.append('sq_ft', document.getElementById('sqft').value);
-  fd.append('city', document.getElementById('city').value.trim());
-  fd.append('message', document.getElementById('message').value.trim());
-  fd.append('source', 'Crete Creations Contact Form');
-  fd.append('company', 'Crete Creations LLC');
+  var fd = new FormData(e.currentTarget);
+  if (fd.get('website')) return;
+  fd.set('form-name', 'contact-quote');
+  ['name', 'first_name', 'last_name', 'email', 'zip', 'city', 'message'].forEach(function(key) {
+    if (fd.has(key)) fd.set(key, String(fd.get(key)).trim());
+  });
+  fd.set('phone', String(fd.get('phone')).trim().replace(/[^\d+]/g, ''));
+  fd.set('name', (fd.get('first_name') + ' ' + fd.get('last_name')).trim());
   b.textContent = 'Sending...';
   b.disabled = true;
   try {
-    var response = await fetch('https://services.leadconnectorhq.com/hooks/lox6fivr9xQwDSwatx9d/webhook-trigger/1069527f-0ff3-4af4-8cd6-9cc422bbfd1b', { method: 'POST', body: fd });
+    var response = await fetch('/', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: new URLSearchParams(fd).toString()
+    });
     if (!response.ok) throw new Error('Request rejected');
     b.textContent = 'Request Sent';
     b.style.background = '#1a6e1a';
