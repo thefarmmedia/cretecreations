@@ -29,6 +29,27 @@ test('sitemap contains each indexable canonical exactly once', () => {
   assert.doesNotMatch(read('_headers'), /X-Robots-Tag:\s*noindex/i);
 });
 
+test('gallery sitemap lists each project photo once and excludes decorative images', () => {
+  const xml = read('sitemap.xml');
+  assert.ok(xml.includes('xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"'));
+  const gallery = xml.split('<url>').find(row => row.startsWith('<loc>https://cretecreationsllc.com/gallery</loc>'));
+  const listed = [...gallery.matchAll(/<image:loc>(.*?)<\/image:loc>/g)].map(m => m[1]);
+  const photos = [...read('gallery.html').matchAll(/class="g-thumb"><a href="([^"]+)"/g)].map(m => m[1]);
+  assert.ok(photos.length);
+  const files = new Set(readdirSync('.'));
+  for (const photo of photos) assert.ok(files.has(photo.slice(1)), photo);
+  assert.deepEqual(listed.sort(), [...new Set(photos)].map(path => 'https://cretecreationsllc.com' + path).sort());
+});
+
+test('local planning pages have links from multiple indexable pages', () => {
+  const sources = active.map(path => [path, read(path)]);
+  for (const slug of ['blog-epoxy-garage-use', 'blog-epoxy-floor-longevity', 'epoxy-floors-near-me', 'epoxy-floors-springfield-mo', 'epoxy-garage-floor-cost-joplin',
+    'four-state-epoxy-contractor', 'garage-floor-coating-joplin-mo']) {
+    const inbound = sources.filter(([path, html]) => path !== slug + '.html' && html.includes('href="/' + slug + '"'));
+    assert.ok(inbound.length >= 2, slug);
+  }
+});
+
 test('existing HTML aliases permanently redirect without shadowing, chains or loops', () => {
   for (const path of pages) {
     const rule = redirects.get('/' + path);
@@ -81,7 +102,7 @@ test('page assets and image dialogs resolve identically on slash variants', () =
     }
     assert.doesNotMatch(html, /<link[^>]*rel="icon"[^>]*type="image\/jpeg"/, path);
   }
-  const cssHeaders = read('_headers').split('/*.css\n')[1];
+  const cssHeaders = read('_headers').split(/\/\*\.css\r?\n/)[1];
   assert.match(cssHeaders, /Cache-Control:.*max-age=0.*must-revalidate/);
   assert.doesNotMatch(cssHeaders, /immutable/);
 });
@@ -136,7 +157,7 @@ test('metadata, structured data and scripts remain valid', () => {
     assert.ok(description && !descriptions.has(description), path + ' duplicate/missing description');
     titles.add(title);
     descriptions.add(description);
-    assert.doesNotMatch(title, /(?:,\s*|:\s*|—\s*)\|/, path + ' truncated title');
+    assert.doesNotMatch(title, /(?:,\s*|:\s*|â€”\s*)\|/, path + ' truncated title');
     assert.doesNotMatch(html, /ballpark|under 60 seconds|under a minute|Price Revealed After|Price Free Quote/i, path);
   }
   const business = JSON.parse(scripts(read('index.html')).find(([, attrs]) => attrs.includes('ld+json'))[2]);
@@ -181,9 +202,16 @@ function setup(config, mode = 'ok') {
   const requests = [];
   const sandbox = {
     Date: { now: () => now },
-    FormData: class {
-      constructor() { this.data = {}; }
-      append(key, value) { this.data[key] = value; }
+    URLSearchParams,
+    FormData: class extends URLSearchParams {
+      constructor(form) {
+        super();
+        for (const [, attrs] of form.matchAll(/<(?:input|select|textarea)\b([^>]*)>/g)) {
+          const name = attrs.match(/\bname="([^"]+)"/)?.[1];
+          const id = attrs.match(/\bid="([^"]+)"/)?.[1];
+          if (name) this.append(name, elements[id]?.value ?? attrs.match(/\bvalue="([^"]*)"/)?.[1] ?? '');
+        }
+      }
     },
     document: { getElementById: id => {
       assert.ok(elements[id], config.name + ' missing element ' + id);
@@ -199,10 +227,13 @@ function setup(config, mode = 'ok') {
   const body = scripts(html).find(([, attrs, source]) => !attrs.includes('ld+json') && source.includes(config.marker))?.[2];
   assert.ok(body, config.name + ' handler script missing');
   vm.runInNewContext(body, sandbox);
+  const form = [...html.matchAll(/<form\b[\s\S]*?<\/form>/g)]
+    .find(([tag]) => tag.includes('onsubmit="' + config.handler + '(event)"'))?.[0];
+  assert.ok(form, config.name + ' missing form');
   now = 5000;
   return {
     elements, requests,
-    invoke: () => sandbox[config.handler]({ preventDefault() {} }),
+    invoke: () => sandbox[config.handler]({ currentTarget: form, preventDefault() {} }),
     clock: time => { now = time; },
     mode: value => { currentMode = value; }
   };
@@ -214,8 +245,10 @@ for (const config of cases) {
     await env.invoke();
     assert.equal(env.requests.length, 1);
     assert.equal(env.requests[0].options.method, 'POST');
-    assert.match(env.requests[0].url, /^https:\/\/services\.leadconnectorhq\.com\/hooks\//);
-    const payload = typeof env.requests[0].options.body === 'string' ? JSON.parse(env.requests[0].options.body) : env.requests[0].options.body.data;
+    assert.equal(env.requests[0].url, '/');
+    assert.equal(env.requests[0].options.headers['Content-Type'], 'application/x-www-form-urlencoded');
+    const payload = Object.fromEntries(new URLSearchParams(env.requests[0].options.body));
+    assert.equal(payload['form-name'], 'estimate-request');
     assert.equal(payload.service, 'Epoxy Garage Floor');
     assert.equal(payload.phone.replace(/\D/g, ''), '4175550199');
     assert.ok(payload.city === 'Joplin 64801' || payload.zip === '64801');
@@ -306,7 +339,7 @@ test('all quote forms expose accessible status messages and native submit behavi
     assert.ok(new RegExp('<p[^>]*id="' + config.status + '"[^>]*role="status"[^>]*aria-live="polite"').test(html), config.name);
   }
   const home = read('index.html');
-  assert.match(home, /<form class="hero-form-card" onsubmit="submitHeroForm\(event\)">/);
+  assert.match(home, /<form method="POST" action="\/" class="hero-form-card" onsubmit="submitHeroForm\(event\)">/);
   assert.match(home, /id="hf_btn" type="submit"/);
   for (const id of cases[2].required) {
     assert.ok(new RegExp('<(?:input|select)\\b[^>]*id="' + id + '"[^>]*\\brequired\\b').test(home), id);

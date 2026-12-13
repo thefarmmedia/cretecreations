@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://cretecreationsllc.com/</loc><lastmod>2026-10-22</lastmod><changefreq>monthly</changefreq><priority>1.0</priority></url>
   <url><loc>https://cretecreationsllc.com/epoxy-floors</loc><lastmod>2026-10-22</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://cretecreationsllc.com/polyaspartic</loc><lastmod>2026-10-22</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
@@ -14,18 +14,57 @@
   <url><loc>https://cretecreationsllc.com/water-features</loc><lastmod>2026-10-22</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://cretecreationsllc.com/concrete-repair</loc><lastmod>2026-10-22</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://cretecreationsllc.com/polished-concrete</loc><lastmod>2026-10-22</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://cretecreationsllc.com/about</loc><lastmod>2026-10-22</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://cretecreationsllc.com/about</loc><lastmod>2026-12-13</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://cretecreationsllc.com/contact</loc><lastmod>2026-10-22</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://cretecreationsllc.com/blog-cost-guide-joplin</loc><lastmod>2026-10-22</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://cretecreationsllc.com/blog-cost-guide-joplin</loc><lastmod>2026-12-13</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://cretecreationsllc.com/blog-surface-prep-matters</loc><lastmod>2026-10-22</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://cretecreationsllc.com/blog-epoxy-vs-polyaspartic</loc><lastmod>2026-10-22</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://cretecreationsllc.com/blog-complete-system-guide</loc><lastmod>2026-10-22</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://cretecreationsllc.com/blog-choosing-your-floor</loc><lastmod>2026-10-22</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://cretecreationsllc.com/blog-driveway-overlays-guide</loc><lastmod>2026-10-22</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://cretecreationsllc.com/blog</loc><lastmod>2026-10-22</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://cretecreationsllc.com/gallery</loc><lastmod>2026-10-22</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://cretecreationsllc.com/gallery</loc><lastmod>2026-12-13</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
+    <image:image><image:loc>https://cretecreationsllc.com/joplin_contractor.jpg</image:loc></image:image>
+    <image:image><image:loc>https://cretecreationsllc.com/garage_gray_wide.jpg</image:loc></image:image>
+    <image:image><image:loc>https://cretecreationsllc.com/closeup_gray_flake.jpg</image:loc></image:image>
+    <image:image><image:loc>https://cretecreationsllc.com/hero_closeup_bw.jpg</image:loc></image:image>
+    <image:image><image:loc>https://cretecreationsllc.com/closeup_bw_wide.jpg</image:loc></image:image>
+    <image:image><image:loc>https://cretecreationsllc.com/closeup_bw_tight.jpg</image:loc></image:image>
+    <image:image><image:loc>https://cretecreationsllc.com/hot_tire.jpg</image:loc></image:image>
+    <image:image><image:loc>https://cretecreationsllc.com/garage_corvette.jpg</image:loc></image:image>
+    <image:image><image:loc>https://cretecreationsllc.com/garage_mancave.jpg</image:loc></image:image>
+    <image:image><image:loc>https://cretecreationsllc.com/hero_car.jpg</image:loc></image:image>
+    <image:image><image:loc>https://cretecreationsllc.com/closeup_tan_flake.jpg</image:loc></image:image>
+    <image:image><image:loc>https://cretecreationsllc.com/grove_ok.jpg</image:loc></image:image>
+    <image:image><image:loc>https://cretecreationsllc.com/residential.jpg</image:loc></image:image>
+    <image:image><image:loc>https://cretecreationsllc.com/basement_tan.jpg</image:loc></image:image>
+    <image:image><image:loc>https://cretecreationsllc.com/garage_tan_full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://cretecreationsllc.com/garage_jeep.jpg</image:loc></image:image>
+    <image:image><image:loc>https://cretecreationsllc.com/colorful_metallic.jpg</image:loc></image:image>
+    <image:image><image:loc>https://cretecreationsllc.com/stain_concrete.jpg</image:loc></image:image>
+    <image:image><image:loc>https://cretecreationsllc.com/wood_look.jpg</image:loc></image:image>
+    <image:image><image:loc>https://cretecreationsllc.com/polished_concrete_2.jpg</image:loc></image:image>
+    <image:image><image:loc>https://cretecreationsllc.com/polished_concrete_3.jpg</image:loc></image:image>
+    <image:image><image:loc>https://cretecreationsllc.com/polished_concrete_hall.jpg</image:loc></image:image>
+    <image:image><image:loc>https://cretecreationsllc.com/polished_concrete_1.jpg</image:loc></image:image>
+    <image:image><image:loc>https://cretecreationsllc.com/driveway_acid_stain.jpg</image:loc></image:image>
+    <image:image><image:loc>https://cretecreationsllc.com/driveway_custom_stone.jpg</image:loc></image:image>
+    <image:image><image:loc>https://cretecreationsllc.com/driveway_faux_stone.jpg</image:loc></image:image>
+    <image:image><image:loc>https://cretecreationsllc.com/driveway_brick_accent1.jpg</image:loc></image:image>
+    <image:image><image:loc>https://cretecreationsllc.com/driveway_brick_accent2.jpg</image:loc></image:image>
+    <image:image><image:loc>https://cretecreationsllc.com/driveway_brick_inlay.jpg</image:loc></image:image>
+    <image:image><image:loc>https://cretecreationsllc.com/driveway_border.jpg</image:loc></image:image>
+    <image:image><image:loc>https://cretecreationsllc.com/driveway_knockdown.jpg</image:loc></image:image>
+    <image:image><image:loc>https://cretecreationsllc.com/driveway_medallion.jpg</image:loc></image:image>
+    <image:image><image:loc>https://cretecreationsllc.com/driveway_stencil.jpg</image:loc></image:image>
+    <image:image><image:loc>https://cretecreationsllc.com/driveway_stencil_ba.jpg</image:loc></image:image>
+    <image:image><image:loc>https://cretecreationsllc.com/installation_mo.jpg</image:loc></image:image>
+    <image:image><image:loc>https://cretecreationsllc.com/vacuum_install.jpg</image:loc></image:image>
+    <image:image><image:loc>https://cretecreationsllc.com/team_sawing.jpg</image:loc></image:image>
+    <image:image><image:loc>https://cretecreationsllc.com/professional.jpg</image:loc></image:image>
+  </url>
   <url><loc>https://cretecreationsllc.com/services</loc><lastmod>2026-10-22</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://cretecreationsllc.com/joplin</loc><lastmod>2026-10-22</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://cretecreationsllc.com/joplin</loc><lastmod>2026-12-13</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://cretecreationsllc.com/carthage</loc><lastmod>2026-10-22</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://cretecreationsllc.com/neosho</loc><lastmod>2026-10-22</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://cretecreationsllc.com/webb-city</loc><lastmod>2026-10-22</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
@@ -46,15 +85,15 @@
   <url><loc>https://cretecreationsllc.com/locations</loc><lastmod>2026-10-22</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://cretecreationsllc.com/colors</loc><lastmod>2026-10-22</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://cretecreationsllc.com/faq</loc><lastmod>2026-10-22</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://cretecreationsllc.com/blog-diy-vs-hire-epoxy</loc><lastmod>2026-10-22</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://cretecreationsllc.com/blog-diy-vs-hire-epoxy</loc><lastmod>2026-12-13</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://cretecreationsllc.com/blog-epoxy-floor-longevity</loc><lastmod>2026-10-22</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://cretecreationsllc.com/blog-epoxy-garage-use</loc><lastmod>2026-10-22</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://cretecreationsllc.com/blog-epoxy-installation-timeline</loc><lastmod>2026-10-22</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://cretecreationsllc.com/blog-epoxy-types-explained</loc><lastmod>2026-10-22</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://cretecreationsllc.com/epoxy-floors-near-me</loc><lastmod>2026-10-22</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://cretecreationsllc.com/epoxy-floors-springfield-mo</loc><lastmod>2026-10-22</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://cretecreationsllc.com/epoxy-garage-floor-cost-joplin</loc><lastmod>2026-10-22</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://cretecreationsllc.com/four-state-epoxy-contractor</loc><lastmod>2026-10-22</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://cretecreationsllc.com/garage-floor-coating-joplin-mo</loc><lastmod>2026-10-22</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://cretecreationsllc.com/epoxy-floors-near-me</loc><lastmod>2026-12-13</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://cretecreationsllc.com/epoxy-floors-springfield-mo</loc><lastmod>2026-12-13</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://cretecreationsllc.com/epoxy-garage-floor-cost-joplin</loc><lastmod>2026-12-13</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://cretecreationsllc.com/four-state-epoxy-contractor</loc><lastmod>2026-12-13</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://cretecreationsllc.com/garage-floor-coating-joplin-mo</loc><lastmod>2026-12-13</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://cretecreationsllc.com/stamped</loc><lastmod>2026-10-22</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 </urlset>
