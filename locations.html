@@ -714,8 +714,14 @@ footer{background:var(--black);border-top:2px solid var(--red-dk);padding:60px 0
       </div>
       <div style="background:var(--charcoal);border:1px solid var(--rim);border-top:3px solid var(--red);padding:32px">
         <div style="font-family:var(--fh);font-size:20px;color:var(--white);margin-bottom:16px;font-weight:700">Quick Quote Request</div>
-        <form name="locations-quote" method="POST" action="/" data-netlify="true" netlify-honeypot="website" onsubmit="handleLocForm(event)">
-          <input type="hidden" name="form-name" value="locations-quote">
+        <form method="POST" action="/" onsubmit="handleLocForm(event)">
+          <input type="hidden" name="form-name" value="estimate-request">
+          <input type="hidden" name="first_name" value="">
+          <input type="hidden" name="last_name" value="">
+          <input type="hidden" name="email" value="">
+          <input type="hidden" name="zip" value="">
+          <input type="hidden" name="sq_ft" value="">
+          <input type="hidden" name="message" value="">
           <input type="hidden" name="source" value="Crete Creations Locations Page Quick Quote">
           <input type="hidden" name="company" value="Crete Creations LLC">
           <div hidden aria-hidden="true"><input type="text" name="website" tabindex="-1" autocomplete="off"></div>
@@ -745,7 +751,7 @@ async function handleLocForm(e) {
   }
   var fd = new FormData(e.currentTarget);
   if (fd.get('website')) return;
-  fd.set('form-name', 'locations-quote');
+  fd.set('form-name', 'estimate-request');
   ['name', 'first_name', 'last_name', 'email', 'zip', 'city', 'message'].forEach(function(key) {
     if (fd.has(key)) fd.set(key, String(fd.get(key)).trim());
   });
