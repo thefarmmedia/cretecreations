@@ -1,3 +1,4 @@
+import { expectedContactPage } from './netlify-form.mjs';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
@@ -9,10 +10,12 @@ const preview = process.env.PREVIEW_URL;
 // Production must still match the committed bytes without normalization.
 const withoutPreviewDrawer = text => preview ? text.replace(/<div data-netlify-deploy-id="[0-9a-f]{24}" data-netlify-site-id="[0-9a-f-]{36}" data-vcs="github" style="position:fixed">\s*<script async src="\/\.netlify\/scripts\/cdp"><\/script>\s*<\/div>\n(?=<\/body>)/, '') : text;
 const hash = text => createHash('sha256').update(withoutPreviewDrawer(text)).digest('hex');
-const read = path => readFileSync(path, 'utf8');
+// Windows checkouts use CRLF, while GitHub and Netlify use the committed LF.
+const read = path => readFileSync(path, 'utf8').replace(/\r\n/g, '\n');
 const paths = [...read('sitemap.xml').matchAll(/<loc>https:\/\/cretecreationsllc.com(.*?)<\/loc>/g)].map(m => m[1]);
 const rows = read('_redirects').split('\n').filter(line => line.startsWith('/')).map(line => line.trim().split(/\s+/));
 const sourceFor = path => read(path === '/' ? 'index.html' : path.slice(1) + '.html');
+const expectedPage = path => path === '/contact' ? expectedContactPage(sourceFor(path)) : sourceFor(path);
 const assetPaths = [...new Set(paths.flatMap(path =>
   [...sourceFor(path).matchAll(/(['"])(\/[\w-]+\.(?:jpe?g|png|webp|css))\1/g)].map(match => match[2])
 ))];
@@ -67,7 +70,7 @@ async function verify(target) {
     assert.equal(r.status, 200, path + ' must return 200');
     if (!preview) assert.doesNotMatch(r.headers.get('x-robots-tag') || '', /noindex/i, path);
     const body = await r.text();
-    assert.equal(hash(body), hash(sourceFor(path)), path + ' differs from this commit');
+    assert.equal(hash(body), hash(expectedPage(path)), path + ' differs from this commit');
     assert.doesNotMatch(body, /<meta[^>]*name="robots"[^>]*noindex/i, path);
     assert.equal(body.match(/rel="canonical"[^>]*href="([^"]+)"/)?.[1], 'https://cretecreationsllc.com' + path, path);
     pageCount++;
@@ -92,7 +95,7 @@ async function verify(target) {
     const r = await request(target + path + '/');
     assert.equal(r.status, 200, path + '/ must remain accessible without a redirect loop');
     if (!preview) assert.doesNotMatch(r.headers.get('x-robots-tag') || '', /noindex/i, path + '/');
-    assert.equal(hash(await r.text()), hash(sourceFor(path)), path + '/ differs from its canonical page');
+    assert.equal(hash(await r.text()), hash(expectedPage(path)), path + '/ differs from its canonical page');
   });
   await batch(assetPaths, async path => {
     const r = await request(target + path);

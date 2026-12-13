@@ -1,3 +1,4 @@
+import { expectedContactPage } from '../scripts/netlify-form.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
@@ -344,4 +345,16 @@ test('all quote forms expose accessible status messages and native submit behavi
   for (const id of cases[2].required) {
     assert.ok(new RegExp('<(?:input|select)\\b[^>]*id="' + id + '"[^>]*\\brequired\\b').test(home), id);
   }
+});
+
+test('Netlify rewrites only the registered contact form opening tag', () => {
+  const source = read('contact.html');
+  const expected = expectedContactPage(source);
+  const tag = source.match(/<form name="estimate-request"[^>]+>/)[0];
+  const style = tag.match(/style="([^"]+)"/)[1];
+  assert.equal(expected, source.replace(tag,
+    `<form action='/' id='quoteForm' method='POST' name='estimate-request' onsubmit='handleForm(event)' style='${style}'>`));
+  assert.match(expected, /<input type="hidden" name="form-name" value="estimate-request">/);
+  assert.throws(() => expectedContactPage(source.replace('data-netlify="true"', '')), /registration has changed/);
+  assert.throws(() => expectedContactPage(source.replace('action="/"', 'action="/wrong"')), /registration has changed/);
 });
