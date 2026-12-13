@@ -534,18 +534,21 @@ function toggleMenu(){
           <a href="/gallery" class="btn btn-out">View Our Work</a>
         </div>
       </div>
-      <form class="hero-form-card" onsubmit="submitHeroForm(event)">
+      <form name="homepage-hero-quote" method="POST" action="/" data-netlify="true" netlify-honeypot="website" class="hero-form-card" onsubmit="submitHeroForm(event)">
+          <input type="hidden" name="form-name" value="homepage-hero-quote">
+          <input type="hidden" name="source" value="Hero Form">
+          <input type="hidden" name="company" value="Crete Creations LLC">
         <p class="hf-title">Request a Free Quote</p>
         <p class="hf-sub">Arturo responds within 1 business day</p>
         <input type="text" name="website" id="hp_hf" style="display:none" tabindex="-1" autocomplete="off">
         <div class="hf-row">
-          <input aria-label="Full Name" class="hf-field" type="text" id="hf_name" placeholder="Full Name" autocomplete="name" required>
-          <input aria-label="Phone Number" class="hf-field" type="tel" id="hf_phone" placeholder="Phone Number" autocomplete="tel" required>
+          <input aria-label="Full Name" class="hf-field" type="text" id="hf_name" name="name" placeholder="Full Name" autocomplete="name" required>
+          <input aria-label="Phone Number" class="hf-field" type="tel" id="hf_phone" name="phone" placeholder="Phone Number" autocomplete="tel" required>
         </div>
-        <input aria-label="Email Address" class="hf-field" type="email" id="hf_email" placeholder="Email Address" autocomplete="email" required>
+        <input aria-label="Email Address" class="hf-field" type="email" id="hf_email" name="email" placeholder="Email Address" autocomplete="email" required>
         <div class="hf-row">
-          <input aria-label="ZIP Code" class="hf-field" type="text" id="hf_zip" placeholder="ZIP Code" maxlength="10" required>
-          <select class="hf-field" id="hf_service" aria-label="Project type" required>
+          <input aria-label="ZIP Code" class="hf-field" type="text" id="hf_zip" name="zip" placeholder="ZIP Code" maxlength="10" required>
+          <select class="hf-field" id="hf_service" name="service" aria-label="Project type" required>
             <option value="" disabled selected>Project Type</option>
             <option value="Epoxy Garage Floor">Epoxy Garage Floor</option>
             <option value="Metallic Epoxy">Metallic Epoxy</option>
@@ -555,7 +558,7 @@ function toggleMenu(){
             <option value="Other">Other</option>
           </select>
         </div>
-        <textarea aria-label="Tell us about your project (optional)" class="hf-field" id="hf_message" rows="3" placeholder="Tell us about your project (optional)" style="resize:none"></textarea>
+        <textarea aria-label="Tell us about your project (optional)" class="hf-field" id="hf_message" name="message" rows="3" placeholder="Tell us about your project (optional)" style="resize:none"></textarea>
         <button class="hf-btn" id="hf_btn" type="submit">Get My Free Quote →</button>
         <p id="heroQuoteStatus" role="status" aria-live="polite" style="margin-top:12px;font-size:14px;line-height:1.5"></p>
         <p class="hf-note">No obligation · No spam · We respond within 1 business day</p>
@@ -790,20 +793,25 @@ function toggleMenu(){
       <div style="background:var(--charcoal);border:1px solid var(--rim);border-top:3px solid var(--red);padding:32px">
         <div style="font-family:var(--fh);font-size:20px;color:var(--white);margin-bottom:6px;font-weight:700">Quick Quote Request</div>
         <div style="font-family:var(--fc);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--silver);margin-bottom:20px">No obligation · Arturo responds personally</div>
-        <form onsubmit="handleForm(event)">
+        <form name="homepage-quick-quote" method="POST" action="/" data-netlify="true" netlify-honeypot="website" onsubmit="handleForm(event)">
+          <input type="hidden" name="form-name" value="homepage-quick-quote">
+          <input type="hidden" name="source" value="Crete Creations Homepage Quick Quote">
+          <input type="hidden" name="company" value="Crete Creations LLC">
+          <input type="hidden" name="name" value="">
+          <div hidden aria-hidden="true"><input type="text" name="website" tabindex="-1" autocomplete="off"></div>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px">
-            <input aria-label="First Name" id="hpFirstName" type="text" placeholder="First Name" style="width:100%;padding:12px;background:var(--dark);border:1px solid var(--rim);color:var(--white);font-family:var(--fc);font-size:14px;outline:none" />
-            <input aria-label="Last Name" id="hpLastName" type="text" placeholder="Last Name" style="width:100%;padding:12px;background:var(--dark);border:1px solid var(--rim);color:var(--white);font-family:var(--fc);font-size:14px;outline:none" />
+            <input aria-label="First Name" id="hpFirstName" name="first_name" type="text" placeholder="First Name" style="width:100%;padding:12px;background:var(--dark);border:1px solid var(--rim);color:var(--white);font-family:var(--fc);font-size:14px;outline:none" />
+            <input aria-label="Last Name" id="hpLastName" name="last_name" type="text" placeholder="Last Name" style="width:100%;padding:12px;background:var(--dark);border:1px solid var(--rim);color:var(--white);font-family:var(--fc);font-size:14px;outline:none" />
           </div>
-          <input aria-label="Phone Number *" id="hpPhone" type="tel" placeholder="Phone Number *" required style="display:block;width:100%;padding:12px;background:var(--dark);border:1px solid var(--rim);color:var(--white);font-family:var(--fc);font-size:14px;outline:none;margin-bottom:10px" />
-          <select id="hpService" required aria-label="Select a service" style="display:block;width:100%;padding:12px;background:var(--dark);border:1px solid var(--rim);color:var(--silver);font-family:var(--fc);font-size:13px;letter-spacing:.04em;outline:none;margin-bottom:10px">
+          <input aria-label="Phone Number *" id="hpPhone" name="phone" type="tel" placeholder="Phone Number *" required style="display:block;width:100%;padding:12px;background:var(--dark);border:1px solid var(--rim);color:var(--white);font-family:var(--fc);font-size:14px;outline:none;margin-bottom:10px" />
+          <select id="hpService" name="service" required aria-label="Select a service" style="display:block;width:100%;padding:12px;background:var(--dark);border:1px solid var(--rim);color:var(--silver);font-family:var(--fc);font-size:13px;letter-spacing:.04em;outline:none;margin-bottom:10px">
             <option value="">Select a service...</option>
             <option>Epoxy Garage Floor</option><option>Polyaspartic Floor Coating</option><option>Metallic Epoxy Floor</option>
             <option>Driveway Overlay</option><option>Decorative Overlay</option><option>Commercial Floor Coating</option>
             <option>Basement Floor</option><option>Pool Deck Coating</option><option>Shop / Barn Floor</option>
             <option>Concrete Countertops</option><option>Water Feature / Fountain</option><option>Concrete Repair</option><option>Custom / Not Sure</option>
           </select>
-          <input aria-label="City / ZIP Code" id="hpCity" type="text" placeholder="City / ZIP Code" style="display:block;width:100%;padding:12px;background:var(--dark);border:1px solid var(--rim);color:var(--white);font-family:var(--fc);font-size:14px;outline:none;margin-bottom:14px" />
+          <input aria-label="City / ZIP Code" id="hpCity" name="city" type="text" placeholder="City / ZIP Code" style="display:block;width:100%;padding:12px;background:var(--dark);border:1px solid var(--rim);color:var(--white);font-family:var(--fc);font-size:14px;outline:none;margin-bottom:14px" />
           <button id="formBtn" type="submit" class="btn btn-red" style="width:100%;font-size:14px">Submit Free Quote Request →</button>
 <p id="quickQuoteStatus" role="status" aria-live="polite" style="margin-top:12px;font-size:14px;line-height:1.5"></p>
         </form>
@@ -826,21 +834,22 @@ async function handleForm(e) {
     status.textContent = 'Please enter your phone number and select a service.';
     return;
   }
-  var firstName = document.getElementById('hpFirstName').value.trim();
-  var lastName = document.getElementById('hpLastName').value.trim();
-  var fd = new FormData();
-  fd.append('first_name', firstName);
-  fd.append('last_name', lastName);
-  fd.append('name', (firstName + ' ' + lastName).trim());
-  fd.append('phone', document.getElementById('hpPhone').value.trim().replace(/[^\d+]/g, ''));
-  fd.append('service', document.getElementById('hpService').value);
-  fd.append('city', document.getElementById('hpCity').value.trim());
-  fd.append('source', 'Crete Creations Homepage Quick Quote');
-  fd.append('company', 'Crete Creations LLC');
+  var fd = new FormData(e.currentTarget);
+  if (fd.get('website')) return;
+  fd.set('form-name', 'homepage-quick-quote');
+  ['name', 'first_name', 'last_name', 'email', 'zip', 'city', 'message'].forEach(function(key) {
+    if (fd.has(key)) fd.set(key, String(fd.get(key)).trim());
+  });
+  fd.set('phone', String(fd.get('phone')).trim().replace(/[^\d+]/g, ''));
+  fd.set('name', (fd.get('first_name') + ' ' + fd.get('last_name')).trim());
   b.textContent = 'Sending...';
   b.disabled = true;
   try {
-    var response = await fetch('https://services.leadconnectorhq.com/hooks/lox6fivr9xQwDSwatx9d/webhook-trigger/1069527f-0ff3-4af4-8cd6-9cc422bbfd1b', { method: 'POST', body: fd });
+    var response = await fetch('/', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: new URLSearchParams(fd).toString()
+    });
     if (!response.ok) throw new Error('Request rejected');
     b.textContent = 'Request Sent';
     b.style.background = '#1a6e1a';
@@ -969,22 +978,20 @@ async function submitHeroForm(e) {
     status.textContent = 'Please wait a moment, then submit your request again.';
     return;
   }
-  var payload = {
-    firstName: document.getElementById('hf_name').value.trim(),
-    phone: document.getElementById('hf_phone').value.trim(),
-    email: document.getElementById('hf_email').value.trim(),
-    zip: document.getElementById('hf_zip').value.trim(),
-    service: document.getElementById('hf_service').value,
-    message: document.getElementById('hf_message').value.trim(),
-    source: 'Hero Form'
-  };
+  var fd = new FormData(e.currentTarget);
+  if (fd.get('website')) return;
+  fd.set('form-name', 'homepage-hero-quote');
+  ['name', 'first_name', 'last_name', 'email', 'zip', 'city', 'message'].forEach(function(key) {
+    if (fd.has(key)) fd.set(key, String(fd.get(key)).trim());
+  });
+  fd.set('phone', String(fd.get('phone')).trim().replace(/[^\d+]/g, ''));
   btn.disabled = true;
   btn.textContent = 'Sending...';
   try {
-    var response = await fetch('https://services.leadconnectorhq.com/hooks/lox6fivr9xQwDSwatx9d/webhook-trigger/1069527f-0ff3-4af4-8cd6-9cc422bbfd1b', {
+    var response = await fetch('/', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload)
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: new URLSearchParams(fd).toString()
     });
     if (!response.ok) throw new Error('Request rejected');
     btn.textContent = 'Request Sent';
