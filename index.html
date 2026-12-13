@@ -534,8 +534,12 @@ function toggleMenu(){
           <a href="/gallery" class="btn btn-out">View Our Work</a>
         </div>
       </div>
-      <form name="homepage-hero-quote" method="POST" action="/" data-netlify="true" netlify-honeypot="website" class="hero-form-card" onsubmit="submitHeroForm(event)">
-          <input type="hidden" name="form-name" value="homepage-hero-quote">
+      <form method="POST" action="/" class="hero-form-card" onsubmit="submitHeroForm(event)">
+          <input type="hidden" name="form-name" value="estimate-request">
+          <input type="hidden" name="first_name" value="">
+          <input type="hidden" name="last_name" value="">
+          <input type="hidden" name="city" value="">
+          <input type="hidden" name="sq_ft" value="">
           <input type="hidden" name="source" value="Hero Form">
           <input type="hidden" name="company" value="Crete Creations LLC">
         <p class="hf-title">Request a Free Quote</p>
@@ -793,8 +797,12 @@ function toggleMenu(){
       <div style="background:var(--charcoal);border:1px solid var(--rim);border-top:3px solid var(--red);padding:32px">
         <div style="font-family:var(--fh);font-size:20px;color:var(--white);margin-bottom:6px;font-weight:700">Quick Quote Request</div>
         <div style="font-family:var(--fc);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--silver);margin-bottom:20px">No obligation · Arturo responds personally</div>
-        <form name="homepage-quick-quote" method="POST" action="/" data-netlify="true" netlify-honeypot="website" onsubmit="handleForm(event)">
-          <input type="hidden" name="form-name" value="homepage-quick-quote">
+        <form method="POST" action="/" onsubmit="handleForm(event)">
+          <input type="hidden" name="form-name" value="estimate-request">
+          <input type="hidden" name="email" value="">
+          <input type="hidden" name="zip" value="">
+          <input type="hidden" name="sq_ft" value="">
+          <input type="hidden" name="message" value="">
           <input type="hidden" name="source" value="Crete Creations Homepage Quick Quote">
           <input type="hidden" name="company" value="Crete Creations LLC">
           <input type="hidden" name="name" value="">
@@ -836,7 +844,7 @@ async function handleForm(e) {
   }
   var fd = new FormData(e.currentTarget);
   if (fd.get('website')) return;
-  fd.set('form-name', 'homepage-quick-quote');
+  fd.set('form-name', 'estimate-request');
   ['name', 'first_name', 'last_name', 'email', 'zip', 'city', 'message'].forEach(function(key) {
     if (fd.has(key)) fd.set(key, String(fd.get(key)).trim());
   });
@@ -980,7 +988,7 @@ async function submitHeroForm(e) {
   }
   var fd = new FormData(e.currentTarget);
   if (fd.get('website')) return;
-  fd.set('form-name', 'homepage-hero-quote');
+  fd.set('form-name', 'estimate-request');
   ['name', 'first_name', 'last_name', 'email', 'zip', 'city', 'message'].forEach(function(key) {
     if (fd.has(key)) fd.set(key, String(fd.get(key)).trim());
   });
