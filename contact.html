@@ -505,8 +505,9 @@ function toggleMenu(){
       <div class="feat"><span>📧</span><div><strong>Email</strong><em><a href="mailto:artvette68@yahoo.com">artvette68@yahoo.com</a> — responds within one business day.</em></div></div>
       <div class="feat"><span>✅</span><div><strong>Written Quote</strong><em>Every project receives a detailed written quote — system, prep scope, timeline, and fixed price. No surprises.</em></div></div>
     </div>
-    <form name="contact-quote" method="POST" action="/" data-netlify="true" netlify-honeypot="website" id="quoteForm" onsubmit="handleForm(event)" style="background:var(--charcoal);border:1px solid var(--rim);border-top:3px solid var(--red);padding:32px">
-          <input type="hidden" name="form-name" value="contact-quote">
+    <form name="estimate-request" method="POST" action="/" data-netlify="true" netlify-honeypot="website" id="quoteForm" onsubmit="handleForm(event)" style="background:var(--charcoal);border:1px solid var(--rim);border-top:3px solid var(--red);padding:32px">
+          <input type="hidden" name="form-name" value="estimate-request">
+          <input type="hidden" name="zip" value="">
           <input type="hidden" name="source" value="Crete Creations Contact Form">
           <input type="hidden" name="company" value="Crete Creations LLC">
           <input type="hidden" name="name" value="">
@@ -568,7 +569,7 @@ async function handleForm(e) {
   }
   var fd = new FormData(e.currentTarget);
   if (fd.get('website')) return;
-  fd.set('form-name', 'contact-quote');
+  fd.set('form-name', 'estimate-request');
   ['name', 'first_name', 'last_name', 'email', 'zip', 'city', 'message'].forEach(function(key) {
     if (fd.has(key)) fd.set(key, String(fd.get(key)).trim());
   });
