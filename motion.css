@@ -139,3 +139,28 @@ form :is(input,textarea,select):focus-visible { outline: 2px solid #ef7373 !impo
   html { scroll-behavior: auto; }
   .hero-bg, .hero-dial, .page-hero-dial, .page-hero-spin { animation: none; }
 }
+
+/* Inline quote links remain available where a floating badge would obscure copy. */
+@media (max-width: 1699px) {
+  body .float-cta, body .float-btn { display: none; }
+}
+.service-art {
+  color: #f2ede6;
+  background-color: #181818;
+  background-image: linear-gradient(#ffffff08 1px,transparent 1px),
+                    linear-gradient(90deg,#ffffff08 1px,transparent 1px),
+                    radial-gradient(ellipse at 50% 100%,#51221f,transparent 75%);
+  background-size: 20px 20px,20px 20px,100% 100%;
+}
+.svc-card .service-art { aspect-ratio: 16/9; display: grid; place-items: center; }
+.service-sketch { width: 54%; }
+.service-list.four-col { grid-template-columns: repeat(3,minmax(0,1fr)); }
+@media (max-width: 1100px) {
+  .service-list.four-col { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 700px) {
+  .service-list.four-col, .svc-grid { grid-template-columns: minmax(0,1fr); }
+  .svc-grid .svc-card { padding-bottom: 55%; }
+  .svc-grid .svc-name { font-size: 19px; }
+  .svc-grid .svc-info { padding: 18px; }
+}
