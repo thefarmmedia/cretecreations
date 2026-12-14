@@ -358,3 +358,24 @@ test('Netlify rewrites only the registered contact form opening tag', () => {
   assert.throws(() => expectedContactPage(source.replace('data-netlify="true"', '')), /registration has changed/);
   assert.throws(() => expectedContactPage(source.replace('action="/"', 'action="/wrong"')), /registration has changed/);
 });
+
+test('every public page includes the responsive layout and a mobile navigation target', () => {
+  for (const file of active) {
+    const html = read(file);
+    assert.match(html, /href="\/motion\.css"/, file);
+    assert.match(html, /src="\/motion\.js"/, file);
+    const nav = html.match(/<nav\b[^>]*>([\s\S]*?)<\/nav>/)?.[1];
+    assert.match(nav, /<button class="hamburger"[^>]*aria-label="Menu"/, file);
+    assert.match(nav, /id="(?:mob|guide-menu)"/, file);
+    assert.doesNotMatch(html, /<a href="(\/contact|tel:[^"]+)"[^>]*>[^<]*<\/a>\s*<a href="\1"/, file);
+  }
+});
+
+test('contact page quote links scroll to the form and color choices support keyboard focus', () => {
+  const contact = read('contact.html');
+  assert.match(contact, /<form [^>]*id="quoteForm"/);
+  assert.match(contact, /href="#quoteForm" class="mob-cta-quote"/);
+  const choices = [...read('colors.html').matchAll(/<div class="swatch-card"[^>]+>/g)];
+  assert.ok(choices.length);
+  for (const [tag] of choices) assert.match(tag, /role="button" tabindex="0" aria-haspopup="dialog"/);
+});

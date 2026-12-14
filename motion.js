@@ -183,3 +183,70 @@
   document.querySelectorAll('.stat').forEach(function(el){ sio.observe(el); });
 
 })();
+
+// Both navigation templates use the same keyboard and dismissal behavior.
+(function () {
+  const nav = document.querySelector('nav');
+  const toggle = nav?.querySelector('.hamburger');
+  const menu = nav?.querySelector('#mob, #guide-menu');
+  if (!toggle || !menu) return;
+  const guide = menu.id === 'guide-menu';
+  const compact = matchMedia('(max-width: 1100px)');
+  toggle.setAttribute('aria-controls', menu.id);
+  toggle.setAttribute('aria-expanded', 'false');
+  function closeMenu() {
+    menu.classList.remove('open');
+    toggle.classList.remove('open');
+    toggle.setAttribute('aria-expanded', 'false');
+  }
+  toggle.addEventListener('click', () => {
+    if (guide) menu.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', String(menu.classList.contains('open')));
+  });
+  compact.addEventListener('change', closeMenu);
+  document.addEventListener('click', e => {
+    if (!nav.contains(e.target) || e.target.closest('nav a')) closeMenu();
+  });
+  const buttons = [...nav.querySelectorAll('.nav-links > li > button')];
+  for (const button of buttons) {
+    const li = button.parentElement;
+    li.addEventListener('pointerenter', () => li.classList.remove('closed'));
+    button.addEventListener('focus', () => li.classList.remove('closed'));
+    button.addEventListener('click', () => {
+      if (guide && compact.matches) {
+        const expand = button.getAttribute('aria-expanded') !== 'true';
+        buttons.forEach(b => b.setAttribute('aria-expanded', String(b === button && expand)));
+      } else li.classList.remove('closed');
+    });
+  }
+  nav.addEventListener('keydown', e => {
+    if (e.key !== 'Escape') return;
+    if (menu.classList.contains('open')) {
+      closeMenu();
+      toggle.focus();
+    } else {
+      const li = e.target.closest('.nav-links > li');
+      li?.querySelector('button')?.focus();
+      li?.classList.add('closed');
+    }
+  });
+})();
+
+(function () {
+  const modal = document.querySelector('#lb');
+  if (!modal) return;
+  let opener;
+  for (const card of document.querySelectorAll('.swatch-card')) {
+    card.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); card.click(); }
+    });
+    card.addEventListener('click', () => {
+      opener = card;
+      modal.querySelector('.lb-close').focus();
+    });
+  }
+  modal.addEventListener('keydown', e => { if (e.key === 'Tab') e.preventDefault(); });
+  new MutationObserver(() => {
+    if (!modal.classList.contains('open')) opener?.focus({preventScroll:true});
+  }).observe(modal, {attributes:true, attributeFilter:['class']});
+})();
