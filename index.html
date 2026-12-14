@@ -116,7 +116,7 @@ nav{background:var(--black);position:sticky;top:0;z-index:1000;border-bottom:2px
 .hero-dial{position:absolute;top:50%;left:3%;width:min(500px,45vw);height:min(500px,45vw);animation:dial-spin 75s linear infinite;opacity:.07;pointer-events:none;object-fit:contain}
 .hero-content{position:relative;width:100%;z-index:2}
 .hero-inner{display:grid;grid-template-columns:1fr 390px;gap:48px;align-items:center;max-width:1300px;margin:0 auto;padding:56px 48px}
-.hero-left{display:flex;flex-direction:column}
+.hero-left{display:flex;flex-direction:column;min-width:0;container-type:inline-size}
 .hero-form-card{background:rgba(6,6,6,.93);border:1px solid var(--rim);border-top:3px solid var(--red);padding:26px 22px;backdrop-filter:blur(12px)}
 .hf-title{font-family:var(--fh);font-size:18px;color:var(--white);font-weight:700;margin-bottom:3px}
 .hf-sub{font-family:var(--fc);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--silver);margin-bottom:16px}
@@ -129,7 +129,7 @@ nav{background:var(--black);position:sticky;top:0;z-index:1000;border-bottom:2px
 @keyframes hf-shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
 .hf-note{font-family:var(--fc);font-size:11px;color:var(--silver);text-align:center;margin-top:9px;letter-spacing:.03em}
 .hero-eye{font-family:var(--fc);font-size:12px;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:var(--silver);margin-bottom:14px;animation:fu .7s .2s both}
-.hero-h1{font-family:var(--fh);font-size:clamp(52px,9.5vw,114px);line-height:.88;color:var(--white);margin-bottom:22px;animation:fu .7s .3s both;font-weight:900}
+.hero-h1{font-family:var(--fh);font-size:min(11.5cqw,90px);line-height:.88;color:var(--white);margin-bottom:22px;animation:fu .7s .3s both;font-weight:900}
 .hero-h1 .acc{color:var(--red-lt)}
 .hero-sub{font-size:18px;font-weight:300;color:rgba(255,255,255,.76);max-width:560px;line-height:1.65;margin-bottom:32px;animation:fu .7s .4s both}
 .hero-badges{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:32px;animation:fu .7s .5s both}
@@ -341,7 +341,7 @@ footer{background:var(--black);border-top:2px solid var(--red-dk);padding:60px 0
 
 /* RESPONSIVE */
 @media(max-width:1000px){
-  .hero-h1{font-size:clamp(48px,10vw,90px)}
+  .hero-h1{font-size:min(11.5cqw,90px)}
   .hero-inner{grid-template-columns:1fr;padding:48px 32px}
   .hero-left{align-items:center;text-align:center}
   .hero-sub{max-width:100%}
@@ -369,12 +369,12 @@ footer{background:var(--black);border-top:2px solid var(--red-dk);padding:60px 0
   .svc-info{padding:12px}
   .why-grid,.proc-grid,.rev-grid{grid-template-columns:1fr}
   .three-col,.four-col{grid-template-columns:1fr}
-  .city-grid{grid-template-columns:repeat(3,1fr)}
+  .city-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .g-grid{grid-template-columns:repeat(2,1fr)}
   .blog-grid{grid-template-columns:1fr}
   .foot-grid{grid-template-columns:1fr}
   .hero-inner{padding:32px 20px 40px}
-  .hero-h1{font-size:clamp(30px,9vw,52px)}
+  .hero-h1{font-size:min(11.5cqw,52px)}
   .hero-sub{font-size:16px}
   .hero-btns{flex-direction:column;align-items:center}
   .hero-btns .btn{width:100%;text-align:center}
@@ -596,7 +596,7 @@ function toggleMenu(){
   <div class="si">
     <div class="two-col">
       <div class="img-wrap">
-        <img src="/arturo_sm.jpg" alt="Arturo Escalante — Owner Crete Creations LLC Joplin MO" style="width:100%;height:540px;object-fit:cover;object-position:top center;border-radius:2px"  width="900" height="596" />
+        <img src="/arturo_sm.jpg" alt="Arturo Escalante — Owner Crete Creations LLC Joplin MO" style="width:100%;height:auto;max-height:540px;object-fit:cover;object-position:top center;border-radius:2px"  width="900" height="596" />
         <div class="img-tag-box"><div class="big">Est. 2000</div><div class="sm">Master Craftsman</div></div>
         <div class="logo-bubble"><img src="/logo.png" alt="Crete Creations LLC Logo" style="width:100%;height:100%;object-fit:contain"  width="956" height="956" /></div>
       </div>
@@ -687,7 +687,7 @@ function toggleMenu(){
     <h2 class="sh">Your Driveway Is<br><span class="a">Our Canvas.</span></h2>
     <div class="rule"></div>
     <p class="sb" style="max-width:680px">Spray-on overlay systems transform cracked, faded driveways without tearing them out — 11 styles, 40–60% less than replacement, completed in 2–3 days. Every photo below is a real <a href="/driveways">Crete Creations driveway project</a>.</p>
-    <div class="g-grid" style="margin-top:28px">
+    <div class="g-grid driveway-grid" style="margin-top:28px">
       <a href="/driveways" class="g-thumb"><img src="/driveway_acid_stain_sm.jpg" alt="Acid Stained Driveway — Crete Creations Joplin MO" style="object-position:bottom"  width="900" height="900" /></a>
       <a href="/driveways" class="g-thumb"><img src="/driveway_brick_inlay_sm.jpg" alt="Brick Inlay Driveway Overlay" style="object-position:bottom"  width="900" height="900" /></a>
       <a href="/driveways" class="g-thumb"><img src="/driveway_custom_stone_sm.jpg" alt="Custom Stone Driveway" style="object-position:bottom"  width="900" height="900" /></a>

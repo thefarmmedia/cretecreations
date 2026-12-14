@@ -20,3 +20,42 @@
 @media(prefers-reduced-motion:reduce){
   [data-m]{opacity:1!important;transform:none!important;transition:none!important}
 }
+
+/* Keep intrinsic dimensions for layout reservation, but let the rendered
+   width determine height. More specific rules still size logos and covers. */
+img:where([width][height]) { height: auto; }
+
+.g-grid, .ba-grid { gap: clamp(6px, .85vw, 12px); }
+.g-thumb, .ba-item { min-width: 0; border-radius: 4px; }
+.g-thumb > a { display: block; }
+.g-thumb img, .ba-item img { margin: 0; }
+.g-grid:not(.driveway-grid) .g-thumb img { aspect-ratio: 4 / 3; }
+.driveway-grid .g-thumb img { aspect-ratio: 1; }
+.g-grid.three-up { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.page-text .g-thumb img { border-radius: 0; }
+@media (max-width: 700px) {
+  .g-grid, .g-grid.three-up, .ba-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .g-grid > .g-thumb:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .g-grid:not(.driveway-grid) > .g-thumb:last-child:nth-child(odd) img { aspect-ratio: 16 / 9; }
+}
+
+.nav-links > li:has(> a[href="/contact"]):has(+ li > .nav-cta[href="/contact"]) { display: none; }
+@media (max-width: 520px) {
+  .g-grid + .btn-row .btn { width: 100%; text-align: center; padding-inline: 10px; }
+}
+
+/* Keep the menu inside the viewport when the browser toolbar changes size. */
+@media (max-width: 1100px) {
+  .nav-inner .nav-links { display: none; }
+  .nav-inner .hamburger { display: flex; flex-shrink: 0; }
+  nav .mob-menu.open { max-height: calc(100dvh - 76px); overflow-y: auto; overscroll-behavior: contain; }
+}
+@media (max-width: 700px) {
+  nav .nav-inner { height: auto; min-height: 66px; padding: 8px 14px; }
+  nav .nav-logo { gap: 9px; min-width: 0; }
+  nav .nav-logo img { width: 44px; height: 44px; flex-shrink: 0; }
+  nav .nl-top { font-size: clamp(12px, 4vw, 16px); line-height: 1.3; }
+  nav .nl-bot { font-size: 10px; letter-spacing: .11em; line-height: 1.25; }
+  nav .mob-menu.open { max-height: calc(100dvh - 150px); }
+}
+@media (min-width: 1101px) { nav .mob-menu.open { display: none; } }
